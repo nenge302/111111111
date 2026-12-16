@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#17141d">
+    <title>冬日直播间 · 直播预览</title>
+    <link rel="stylesheet" href="./style.css?v=snow-tree">
+  </head>
+  <body>
+    <main id="stage" class="stage" aria-label="冬日直播间">
+      <video id="video" playsinline muted aria-label="主播摄像头画面"></video>
+      <div class="stage-shade" aria-hidden="true"></div>
+      <div class="snowfall" aria-hidden="true">
+        <div class="snowfall-mist"></div>
+        <canvas id="snowfall-particles"></canvas>
+      </div>
+
+      <header class="live-header">
+        <div class="header-row">
+          <div class="host">
+            <span class="host-avatar" aria-hidden="true">W</span>
+            <div class="host-details">
+              <h1>冬日直播间</h1>
+              <span id="host-likes" class="host-status">86 次赞</span>
+            </div>
+            <button id="follow" class="button follow" type="button" aria-pressed="false">关注</button>
+          </div>
+          <div class="viewers" aria-label="28 位模拟观众">
+            <span class="viewer-avatar avatar-lilac" aria-hidden="true">M</span>
+            <span class="viewer-avatar avatar-gold" aria-hidden="true">A</span>
+            <span>28</span>
+          </div>
+        </div>
+        <div class="status-row">
+          <span class="status-chip"><span class="live-dot" aria-hidden="true"></span><span id="live-status">本地预览</span></span>
+          <span class="status-chip gift-goal" aria-label="Snowfall 礼物计数">❄ <span>Snowfall</span><strong id="gift-count">0</strong></span>
+        </div>
+      </header>
+
+      <button id="camera" class="button camera" type="button" aria-label="开启摄像头">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+        <span>开启摄像头</span>
+      </button>
+      <p id="camera-message" class="camera-message" role="status" hidden></p>
+      <p id="snow-grab-hint" class="snow-grab-hint" role="status" hidden></p>
+
+      <footer class="live-footer">
+        <p id="toast" class="toast" role="status" hidden></p>
+        <div class="chat-panel">
+          <ol id="messages" class="messages" role="log" aria-label="直播弹幕">
+            <li class="arrival"><span aria-hidden="true">✦</span><span><strong>Mia</strong> 进入直播间</span></li>
+            <li class="chat-message"><span class="chat-avatar avatar-lilac" aria-hidden="true">M</span><span class="chat-bubble"><strong>Mia</strong><span>Hi from London!</span></span></li>
+            <li class="chat-message"><span class="chat-avatar avatar-rose" aria-hidden="true">N</span><span class="chat-bubble"><strong>Noah</strong><span>Love the Christmas lights ✨</span></span></li>
+            <li class="chat-message"><span class="chat-avatar avatar-gold" aria-hidden="true">A</span><span class="chat-bubble"><strong>Avery</strong><span>Happy holidays, everyone!</span></span></li>
+          </ol>
+          <button id="like" class="button reaction" type="button" aria-label="给直播点赞">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.7-8-10.1A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 8 1.9C20 15.3 12 20 12 20Z"/></svg>
+            <span id="like-count">86</span>
+          </button>
+        </div>
+        <div class="toolbar">
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" aria-label="发送弹幕" autocomplete="off" maxlength="100" placeholder="说点什么…">
+            <button id="emoji" class="button send emoji" type="button" aria-label="输入雪花表情">❄</button>
+            <button class="button send" type="submit" aria-label="发送弹幕">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Zm3 8h13"/></svg>
+            </button>
+          </form>
+          <button id="gift" class="button gift" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zm9 0v13m0-13H8.5A2.5 2.5 0 1 1 11 4.5L12 7Zm0 0h3.5A2.5 2.5 0 1 0 13 4.5L12 7Z"/></svg>
+            <span>礼物</span>
+          </button>
+          <button id="share" class="button share" type="button" aria-label="复制直播预览链接">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-6 6v-4c-4 0-7 2-10 5 1-6 4.5-10 10-10V4Z"/></svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <dialog id="gift-dialog" class="gift-dialog" aria-labelledby="gift-title">
+      <div class="gift-header">
+        <h2 id="gift-title">直播礼物</h2>
+        <form method="dialog"><button class="button dismiss" type="submit" aria-label="关闭礼物面板">×</button></form>
+      </div>
+      <div class="gift-preview">
+        <span class="gift-art" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 6v28M8 13l24 14M8 27l24-14M15 9l5 5 5-5m-10 22 5-5 5 5M9 18l7-1-2-7m17 12-7 1 2 7M14 30l2-7-7-1m17-12-2 7 7 1"/></svg>
+        </span>
+        <div><h3>Snowfall</h3><p>圣诞飘雪礼物</p></div>
+      </div>
+      <button id="send-gift" class="button send-gift" type="button">模拟送出</button>
+    </dialog>
+
+    <script type="module" src="./live.js?v=pearl-green"></script>
+  </body>
+</html>
